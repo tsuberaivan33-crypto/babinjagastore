@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BABINJAGA — Official Store</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){
+emailjs.init("ca5r4kr-Act2B2wRB");
+})();
+</script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Montserrat',sans-serif;background:#0b0b0f;color:white;}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:25px 60px;
+background:#0e0e14;
+border-bottom:1px solid #1c1c22;
+}
+
+.logo{font-weight:900;letter-spacing:6px;font-size:22px;}
+
+nav a{
+margin-left:30px;
+cursor:pointer;
+color:#aaa;
+transition:0.3s;
+}
+nav a:hover{color:white;}
+
+section{padding:80px 60px;}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:50px;
+}
+
+.product{
+background:#111118;
+border:1px solid #1c1c22;
+border-radius:15px;
+overflow:hidden;
+}
+
+.product img{
+width:100%;
+height:400px;
+object-fit:cover;
+}
+
+.product-info{padding:25px;}
+.price{opacity:0.7;margin-bottom:15px;}
+
+select,input{
+width:100%;
+padding:10px;
+margin-bottom:12px;
+background:#0e0e14;
+color:white;
+border:1px solid #2a2a35;
+border-radius:6px;
+}
+
+button{
+width:100%;
+padding:12px;
+background:transparent;
+border:1px solid white;
+color:white;
+cursor:pointer;
+font-weight:700;
+transition:0.3s;
+}
+button:hover{background:white;color:black;}
+
+.order-btn{
+background:white;
+color:black;
+font-weight:900;
+letter-spacing:2px;
+}
+.order-btn:hover{background:#ddd;}
+
+.cart-panel{
+position:fixed;
+top:0;
+right:-400px;
+width:360px;
+height:100%;
+background:#0e0e14;
+padding:30px;
+border-left:1px solid #1c1c22;
+transition:0.4s;
+overflow-y:auto;
+z-index:1000;
+}
+.cart-panel.open{right:0;}
+
+.cart-item{
+border-bottom:1px solid #1c1c22;
+padding:10px 0;
+display:flex;
+justify-content:space-between;
+font-size:14px;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.85);
+justify-content:center;
+align-items:center;
+z-index:2000;
+}
+
+.modal-content{
+background:#111118;
+padding:30px;
+border-radius:10px;
+width:90%;
+max-width:400px;
+border:1px solid #1c1c22;
+}
+
+.thankyou{
+display:none;
+position:fixed;
+inset:0;
+background:#0b0b0f;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:3000;
+text-align:center;
+}
+
+.thankyou h1{margin-bottom:20px;}
+
+.info-block{
+display:none;
+background:#111118;
+border:1px solid #1c1c22;
+padding:40px;
+margin:40px 60px;
+border-radius:10px;
+}
+
+.instructions{
+background:#0e0e14;
+border-top:1px solid #1c1c22;
+padding:60px;
+margin-top:80px;
+}
+
+footer{
+text-align:center;
+padding:30px;
+border-top:1px solid #1c1c22;
+color:#666;
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">BABINJAGA</div>
+<nav>
+<a onclick="toggleAbout()">O nás</a>
+<a onclick="toggleSupport()">Podpora</a>
+<a onclick="toggleCart()">Košík (<span id="cart-count">0</span>)</a>
+</nav>
+</header>
+
+<!-- ABOUT -->
+<div class="info-block" id="aboutBlock">
+<h2>O nás</h2>
+<p>
+BABINJAGA vznikla jako underground projekt mezi přáteli, kteří chtěli vytvořit
+něco víc než jen oblečení. Každý kus je kombinací street estetiky a avant-garde stylu.
+Naše značka je symbolem individuality a odvahy.
+</p>
+</div>
+
+<!-- SUPPORT -->
+<div class="info-block" id="supportBlock">
+<h2>Podpora</h2>
+<p>Email: tsuberaivan33@gmail.com</p>
+<p>Telefon: +420 777 777 777</p>
+</div>
+
+<section class="products">
+
+<div class="product">
+<img src="https://i.ibb.co/TxSRZt0P/babinjaga-zip-hoodie-black-jpg.jpg">
+<div class="product-info">
+<h3>ZIP MIKINA</h3>
+<div class="price">1 990 Kč</div>
+<select id="size1"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+<input type="number" id="qty1" value="1" min="1">
+<button onclick="addToCart('Zip Mikina',1990,'size1','qty1')">Přidat</button>
+</div>
+</div>
+
+<div class="product">
+<img src="https://i.ibb.co/hxw2VjgS/babinjaga-tshirt-black-jpg.jpg">
+<div class="product-info">
+<h3>TRIČKO</h3>
+<div class="price">990 Kč</div>
+<select id="size2"><option>S</option><option>M</option><option>L</option><option>XL</option></select>
+<input type="number" id="qty2" value="1" min="1">
+<button onclick="addToCart('Tričko',990,'size2','qty2')">Přidat</button>
+</div>
+</div>
+
+</section>
+
+<div class="cart-panel" id="cartPanel">
+<h2>Košík</h2>
+<div id="cartItems"></div>
+<div>Celkem: <span id="totalPrice">0</span> Kč</div>
+<button class="order-btn" onclick="openCheckout()">OBJEDNAT</button>
+<button onclick="toggleCart()">Zavřít</button>
+</div>
+
+<div class="modal" id="checkoutModal">
+<div class="modal-content">
+<h2>Objednávka</h2>
+<input type="text" id="name" placeholder="Jméno">
+<input type="email" id="email" placeholder="Email">
+<input type="tel" id="phone" placeholder="Telefon">
+<input type="text" id="city" placeholder="Město">
+<input type="text" id="address" placeholder="Adresa">
+<button onclick="placeOrder()">Potvrdit</button>
+<button onclick="closeCheckout()">Zrušit</button>
+</div>
+</div>
+
+<div class="thankyou" id="thankyouBlock">
+<h1>Děkujeme za objednávku!</h1>
+<p>Спасибо за заказ. Мы свяжемся с вами в ближайшее время.</p>
+<button onclick="closeThankYou()">Zavřít</button>
+</div>
+
+<!-- INSTRUCTIONS -->
+<div class="instructions">
+<h2>Jak objednat / Как заказать</h2>
+<br>
+<p><strong>Česky:</strong><br>
+1. Vyberte velikost.<br>
+2. Vyberte množství.<br>
+3. Přidejte do košíku.<br>
+4. Otevřete košík a klikněte na OBJEDNAT.<br>
+5. Vyplňte své údaje a administrátor vás bude kontaktovat.
+</p>
+<br><br>
+<p><strong>Русский:</strong><br>
+Если вы решили сделать заказ на нашем сайте, вам стоит сделать следующие шаги:<br>
+1. Выбрать размер.<br>
+2. Выбрать количество.<br>
+3. Добавить в корзину.<br>
+4. Открыть корзину и нажать кнопку "ЗАКАЗАТЬ".<br>
+5. После чего ввести свои данные, после этого с вами свяжется администратор.
+</p>
+</div>
+
+<footer>© 2026 BABINJAGA</footer>
+
+<script>
+let cart=[];
+
+function toggleAbout(){
+let block=document.getElementById("aboutBlock");
+block.style.display=block.style.display==="block"?"none":"block";
+}
+
+function toggleSupport(){
+let block=document.getElementById("supportBlock");
+block.style.display=block.style.display==="block"?"none":"block";
+}
+
+function addToCart(name,price,sizeId,qtyId){
+let size=document.getElementById(sizeId).value;
+let qty=parseInt(document.getElementById(qtyId).value);
+cart.push({name,price,size,qty});
+updateCart();
+}
+
+function updateCart(){
+let items=document.getElementById("cartItems");
+let total=0;
+items.innerHTML="";
+cart.forEach(item=>{
+total+=item.price*item.qty;
+items.innerHTML+=`
+<div class="cart-item">
+<div>${item.name} (${item.size}) x${item.qty}</div>
+<div>${item.price*item.qty} Kč</div>
+</div>`;
+});
+document.getElementById("totalPrice").textContent=total;
+document.getElementById("cart-count").textContent=cart.length;
+}
+
+function toggleCart(){
+document.getElementById("cartPanel").classList.toggle("open");
+}
+
+function openCheckout(){
+if(cart.length===0)return;
+document.getElementById("checkoutModal").style.display="flex";
+}
+
+function closeCheckout(){
+document.getElementById("checkoutModal").style.display="none";
+}
+
+function placeOrder(){
+let params={
+customer_name:document.getElementById("name").value,
+customer_email:document.getElementById("email").value,
+customer_phone:document.getElementById("phone").value,
+customer_city:document.getElementById("city").value,
+customer_address:document.getElementById("address").value,
+order_details:cart.map(i=>`${i.name} (${i.size}) x${i.qty}`).join("\n"),
+order_total:document.getElementById("totalPrice").textContent+" Kč"
+};
+
+emailjs.send("service_v8dzmli","template_4hafou7",params)
+.then(()=>{
+cart=[];
+updateCart();
+closeCheckout();
+toggleCart();
+document.getElementById("thankyouBlock").style.display="flex";
+});
+}
+
+function closeThankYou(){
+document.getElementById("thankyouBlock").style.display="none";
+}
+</script>
+
+</body>
+</html>
